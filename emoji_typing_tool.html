@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Emoji Stylish Typing Tool</title>
+<style>
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+padding:20px;
+}
+textarea{
+width:90%;
+height:120px;
+font-size:22px;
+border-radius:10px;
+border:none;
+padding:10px;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(13,1fr);
+gap:6px;
+width:95%;
+margin:auto;
+margin-top:15px;
+}
+.btn{
+background:#1e293b;
+padding:10px;
+border-radius:8px;
+cursor:pointer;
+font-size:22px;
+}
+.btn:hover{
+background:#334155;
+}
+.copy{
+margin-top:15px;
+padding:10px 20px;
+font-size:16px;
+border:none;
+border-radius:8px;
+background:#22c55e;
+color:white;
+cursor:pointer;
+}
+.section{
+margin-top:25px;
+font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🔥 Emoji Stylish Typing Tool</h2>
+<p>Letter click කරලා typing area එකට add කරන්න</p>
+
+<textarea id="output" placeholder="ඔයාගේ text මෙතන build වෙයි..."></textarea>
+<br>
+<button class="copy" onclick="copyText()">Copy Text</button>
+
+<div class="section">🅐 Bubble Letters</div>
+<div class="grid" id="bubble"></div>
+
+<div class="section">🄰 Square Letters</div>
+<div class="grid" id="square"></div>
+
+<div class="section">ⓐ Circle Letters</div>
+<div class="grid" id="circle"></div>
+
+<div class="section">⭐ Decorations</div>
+<div class="grid" id="decor"></div>
+
+<script>
+
+function addChar(c){
+document.getElementById("output").value += c;
+}
+
+function fill(id,arr){
+let el=document.getElementById(id);
+arr.forEach(c=>{
+let d=document.createElement("div");
+d.className="btn";
+d.innerText=c;
+d.onclick=()=>addChar(c);
+el.appendChild(d);
+});
+}
+
+bubble=["🅐","🅑","🅒","🅓","🅔","🅕","🅖","🅗","🅘","🅙","🅚","🅛","🅜","🅝","🅞","🅟","🅠","🅡","🅢","🅣","🅤","🅥","🅦","🅧","🅨","🅩"];
+
+square=["🄰","🄱","🄲","🄳","🄴","🄵","🄶","🄷","🄸","🄹","🄺","🄻","🄼","🄽","🄾","🄿","🅀","🅁","🅂","🅃","🅄","🅅","🅆","🅇","🅈","🅉"];
+
+circle=["ⓐ","ⓑ","ⓒ","ⓓ","ⓔ","ⓕ","ⓖ","ⓗ","ⓘ","ⓙ","ⓚ","ⓛ","ⓜ","ⓝ","ⓞ","ⓟ","ⓠ","ⓡ","ⓢ","ⓣ","ⓤ","ⓥ","ⓦ","ⓧ","ⓨ","ⓩ"];
+
+decor=["👑","★","☆","✦","✧","✪","✯","✰","✭","✮","🔥","💎","❖","✵","✶","✷","꧁","꧂","༒","༻","༺"];
+
+fill("bubble",bubble);
+fill("square",square);
+fill("circle",circle);
+fill("decor",decor);
+
+function copyText(){
+let text=document.getElementById("output");
+text.select();
+document.execCommand("copy");
+alert("Copied!");
+}
+
+</script>
+
+</body>
+</html>
